@@ -1,0 +1,448 @@
+/* NS AI Assistant — widget CSS self-contained, namespaced .ns-ai-* */
+.ns-ai {
+	--ns-ai-primary: #343434;
+	--ns-ai-secondary: #FFFFFF;
+	--ns-ai-border: #C8C8C8;
+	--ns-ai-muted: #8D8D8D;
+	--ns-ai-offset-x: 24px;
+	--ns-ai-offset-y: 24px;
+	position: fixed;
+	bottom: var(--ns-ai-offset-y);
+	z-index: 99990;
+	font-family: inherit;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--ns-ai-primary);
+}
+.ns-ai--right { right: var(--ns-ai-offset-x); }
+.ns-ai--left { left: var(--ns-ai-offset-x); }
+
+/* Launcher */
+.ns-ai-launcher {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 52px;
+	height: 52px;
+	border: 1px solid var(--ns-ai-primary);
+	border-radius: 50%;
+	background: var(--ns-ai-launcher-bg, var(--ns-ai-primary));
+	border-color: var(--ns-ai-launcher-bg, var(--ns-ai-primary));
+	color: var(--ns-ai-secondary);
+	cursor: pointer;
+	padding: 0;
+	overflow: hidden;
+	transition: opacity 0.15s ease;
+}
+.ns-ai-launcher:hover { opacity: 0.85; }
+.ns-ai-launcher-icon {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1;
+}
+/* L'immagine sta dentro il tondino senza deformarsi, qualunque proporzione
+   abbia il file caricato: contain, non cover — un logo tagliato non e' un logo. */
+.ns-ai-launcher-img {
+	width: 28px;
+	height: 28px;
+	object-fit: contain;
+	display: block;
+}
+
+/* Pannello */
+.ns-ai-panel {
+	display: none;
+	position: absolute;
+	bottom: 64px;
+	width: 360px;
+	max-width: calc(100vw - 32px);
+	height: 480px;
+	max-height: calc(100vh - 120px);
+	background: var(--ns-ai-secondary);
+	border: 1px solid var(--ns-ai-border);
+	flex-direction: column;
+	overflow: hidden;
+	box-shadow: 0 2px 24px rgba(0, 0, 0, 0.12);
+}
+.ns-ai--right .ns-ai-panel { right: 0; }
+.ns-ai--left .ns-ai-panel { left: 0; }
+.ns-ai--open .ns-ai-panel { display: flex; }
+
+@media (max-width: 480px) {
+	.ns-ai--open .ns-ai-panel {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		bottom: 0;
+	}
+}
+
+/* Header */
+.ns-ai-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 16px;
+	background: var(--ns-ai-primary);
+	color: var(--ns-ai-secondary);
+	flex-shrink: 0;
+}
+.ns-ai-header-text { display: flex; flex-direction: column; }
+.ns-ai-header-name {
+	font-size: 13px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+/* Informativa AI in header: deve restare leggibile, non è un dettaglio grafico
+   (AI Act art. 50 §1 — informazione chiara e riconoscibile). */
+.ns-ai-header-notice {
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	opacity: 0.92;
+}
+.ns-ai-header-actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.ns-ai-reset {
+	background: none;
+	border: none;
+	color: var(--ns-ai-secondary);
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+	opacity: 0.8;
+}
+.ns-ai-reset:hover { opacity: 1; }
+.ns-ai-close {
+	background: none;
+	border: none;
+	color: var(--ns-ai-secondary);
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 4px;
+}
+
+/* Corpo messaggi */
+.ns-ai-body {
+	flex: 1;
+	overflow-y: auto;
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+/* Informativa AI sopra il primo messaggio: non è un messaggio della chat,
+   è la dichiarazione richiesta dall'AI Act. Sempre visibile, non chiudibile. */
+.ns-ai-disclosure {
+	border-bottom: 1px solid var(--ns-ai-border);
+	padding-bottom: 10px;
+	margin-bottom: 4px;
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--ns-ai-muted);
+}
+.ns-ai-disclosure-text { display: block; }
+.ns-ai-disclosure-link {
+	display: inline-block;
+	margin-top: 4px;
+	color: var(--ns-ai-primary);
+	text-decoration: underline;
+}
+.ns-ai-msg {
+	max-width: 85%;
+	padding: 9px 13px;
+	border: 1px solid var(--ns-ai-border);
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	font-size: 14px;
+}
+.ns-ai-msg--user {
+	align-self: flex-end;
+	background: var(--ns-ai-primary);
+	color: var(--ns-ai-secondary);
+	border-color: var(--ns-ai-primary);
+}
+.ns-ai-msg--assistant {
+	align-self: flex-start;
+	background: var(--ns-ai-secondary);
+}
+.ns-ai-typing { color: var(--ns-ai-muted); }
+
+/* Form */
+.ns-ai-form {
+	display: flex;
+	border-top: 1px solid var(--ns-ai-border);
+	flex-shrink: 0;
+	background: var(--ns-ai-secondary);
+}
+.ns-ai-input {
+	flex: 1;
+	border: none;
+	resize: none;
+	padding: 12px 14px;
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--ns-ai-primary);
+	background: transparent;
+	max-height: 90px;
+}
+.ns-ai-input:focus { outline: none; }
+.ns-ai-hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+.ns-ai-send {
+	border: none;
+	border-left: 1px solid var(--ns-ai-border);
+	background: var(--ns-ai-secondary);
+	color: var(--ns-ai-primary);
+	padding: 0 18px;
+	font-size: 11px;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.ns-ai-send:hover { background: var(--ns-ai-primary); color: var(--ns-ai-secondary); }
+.ns-ai-send:disabled { opacity: 0.5; cursor: default; }
+
+/* Quick replies */
+.ns-ai-quick {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 4px;
+}
+.ns-ai-quick-btn {
+	border: 1px solid var(--ns-ai-primary);
+	background: var(--ns-ai-secondary);
+	color: var(--ns-ai-primary);
+	padding: 6px 12px;
+	font-size: 11px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.ns-ai-quick-btn:hover { background: var(--ns-ai-primary); color: var(--ns-ai-secondary); }
+
+/* Card prodotto */
+.ns-ai-cards {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	align-self: stretch;
+}
+.ns-ai-card {
+	display: flex;
+	align-items: stretch;
+	border: 1px solid var(--ns-ai-border);
+	background: var(--ns-ai-secondary);
+	transition: border-color 0.15s ease;
+}
+.ns-ai-card:hover { border-color: var(--ns-ai-primary); }
+.ns-ai-card-link {
+	display: flex;
+	flex: 1;
+	gap: 12px;
+	padding: 8px;
+	text-decoration: none;
+	color: var(--ns-ai-primary);
+	min-width: 0;
+}
+.ns-ai-card-save {
+	border: none;
+	border-left: 1px solid var(--ns-ai-border);
+	background: var(--ns-ai-secondary);
+	color: var(--ns-ai-muted);
+	font-size: 16px;
+	padding: 0 12px;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.ns-ai-card-save:hover { color: var(--ns-ai-primary); }
+.ns-ai-card-save.is-active { color: var(--ns-ai-primary); }
+.ns-ai-card-save.is-active::after { content: ""; }
+
+/* Markdown leggero nelle bolle assistant */
+.ns-ai-msg--assistant a {
+	color: var(--ns-ai-primary);
+	text-decoration: underline;
+}
+.ns-ai-msg--assistant strong { font-weight: 700; }
+.ns-ai-card-img {
+	width: 56px;
+	height: 74px;
+	object-fit: cover;
+	flex-shrink: 0;
+}
+.ns-ai-card-info {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	justify-content: center;
+}
+.ns-ai-card-name {
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.ns-ai-card-price {
+	font-size: 13px;
+	font-variant-numeric: tabular-nums;
+}
+.ns-ai-card-colors {
+	font-size: 11px;
+	color: var(--ns-ai-muted);
+}
+
+/* Nuvoletta proattiva */
+.ns-ai-nudge {
+	position: absolute;
+	bottom: 64px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: var(--ns-ai-secondary);
+	border: 1px solid var(--ns-ai-border);
+	padding: 10px 12px;
+	font-size: 13px;
+	cursor: pointer;
+	white-space: nowrap;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+.ns-ai-nudge-body {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.35;
+}
+.ns-ai-nudge-notice {
+	font-size: 10px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--ns-ai-muted);
+}
+.ns-ai--right .ns-ai-nudge { right: 0; }
+.ns-ai--left .ns-ai-nudge { left: 0; }
+.ns-ai-nudge-close {
+	background: none;
+	border: none;
+	color: var(--ns-ai-muted);
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0 2px;
+}
+
+/* Link lead permanente */
+.ns-ai-lead-link {
+	background: var(--ns-ai-secondary);
+	border: none;
+	border-top: 1px solid var(--ns-ai-border);
+	color: var(--ns-ai-muted);
+	font-size: 11px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	padding: 8px;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+.ns-ai-lead-link:hover { color: var(--ns-ai-primary); text-decoration: underline; }
+
+/* Form lead */
+.ns-ai-lead {
+	position: absolute;
+	inset: 0;
+	background: var(--ns-ai-secondary);
+	z-index: 2;
+	overflow-y: auto;
+	padding: 20px;
+}
+.ns-ai-lead-form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+.ns-ai-lead-title {
+	font-size: 13px;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	margin-bottom: 4px;
+}
+.ns-ai-lead-field {
+	width: 100%;
+	padding: 9px 12px;
+	border: 1px solid var(--ns-ai-border);
+	border-radius: 0;
+	font-family: inherit;
+	font-size: 14px;
+	color: var(--ns-ai-primary);
+	background: var(--ns-ai-secondary);
+}
+.ns-ai-lead-field:focus { outline: none; border-color: var(--ns-ai-primary); }
+.ns-ai-lead-label {
+	font-size: 12px;
+	font-weight: 600;
+}
+.ns-ai-lead-prefs {
+	display: flex;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+.ns-ai-lead-pref { font-size: 13px; cursor: pointer; }
+.ns-ai-lead-consent {
+	font-size: 12px;
+	color: var(--ns-ai-muted);
+	cursor: pointer;
+}
+.ns-ai-lead-consent a { color: var(--ns-ai-primary); }
+.ns-ai-lead-submit { padding: 10px; border: 1px solid var(--ns-ai-primary); background: var(--ns-ai-primary); color: var(--ns-ai-secondary); }
+.ns-ai-lead-back {
+	background: none;
+	border: none;
+	color: var(--ns-ai-muted);
+	font-size: 12px;
+	cursor: pointer;
+	text-decoration: underline;
+}
+.ns-ai-lead-feedback { font-size: 12px; color: #a00; }
+
+/* Rating risposta */
+.ns-ai-rate {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	align-self: flex-start;
+	font-size: 12px;
+	color: var(--ns-ai-muted);
+	padding: 2px 0;
+}
+.ns-ai-rate-btn {
+	background: none;
+	border: 1px solid var(--ns-ai-border);
+	padding: 2px 8px;
+	font-size: 14px;
+	cursor: pointer;
+	line-height: 1.4;
+}
+.ns-ai-rate-btn:hover { border-color: var(--ns-ai-primary); }
+
+/* Turnstile (interaction-only: visibile solo se serve la sfida) */
+.ns-ai-turnstile:empty { display: none; }
+.ns-ai-turnstile {
+	padding: 4px 12px;
+	background: var(--ns-ai-secondary);
+	display: flex;
+	justify-content: center;
+}
